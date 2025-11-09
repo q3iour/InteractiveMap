@@ -40,14 +40,13 @@ app = Flask(__name__)
 def home():
     return render_template("map.html")  # adjust template name if different
 
-if __name__ == "__main__":
-    app.run(debug=True)  # used for local dev only
+# app.py  (or main.py)
 from flask import Flask, render_template
+
 app = Flask(__name__)
 
-@app.route("/")
+@app.get("/")
 def home():
-    return render_template("index.html")  # your template
+    return "<h1>It works on Render!</h1>"
+    # or: return render_template("index.html")
 
-if __name__ == "__main__":
-    app.run(debug=True)
